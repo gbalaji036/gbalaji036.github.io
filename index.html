@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balaji Kumar Varma G</title>
+<meta name="claude:search" content="Personal portfolio website for an entry-level cybersecurity and AI developer. Visitors read about a home SOC lab with a Wazuh SIEM, an AI answer-sheet grading system and other projects, then find skills, experience, certifications, a downloadable resume and contact links. White page with black type and a vermilion attack-timeline graphic, like an incident report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal site for a security job hunt: confident, exact, no hype
+   IDEA   an incident report: findings, timeline, evidence, severity
+   PICTURE the SOC lab attack drawn as a kill-chain timeline from scan to block, alerts by level
+   COLOUR white / near-black ink / vermilion for alerts; night is vermilion on warm black
+   TYPE   Sofia Sans Condensed 800 for display + Instrument Sans for text
+   LAYOUT name across the top, timeline full width beneath; phone stacks the stations vertically */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ede9);--mute:light-dark(#5b5552,#b3a9a4);--line:light-dark(#e4dfdc,#332823);--acc:light-dark(#e63b12,#ff5a2e);--soft:light-dark(#fff1ec,#2a1610);--panel:light-dark(#f7f5f4,#1b1411)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,88px)}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:24px}
+h3{font-size:26px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:"Sofia Sans Condensed",sans-serif;font-size:22px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;padding:8px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.4;margin:16px 0 0;max-width:30ch}
+.status{border-left:3px solid var(--acc);padding-left:16px;color:var(--mute)}
+.status strong{color:var(--ink);display:block}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);border-radius:999px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.p:hover{color:#fff;filter:brightness(1.08)}
+.chain{margin-top:40px;background:var(--acc);color:#fff;border-radius:6px;padding:24px clamp(16px,3vw,32px) 28px}
+.chain h3{font-size:22px;margin-bottom:4px}
+.chain .sub{opacity:.9;margin-bottom:20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.steps li{position:relative;padding:44px 14px 0 0}
+.steps li::before{content:"";position:absolute;top:13px;left:0;right:0;height:3px;background:rgba(255,255,255,.45)}
+.steps li:last-child::before{right:auto;width:28px}
+.steps li::after{content:"";position:absolute;top:4px;left:0;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.25)}
+.steps .t{font-weight:600;font-size:17px;display:block}
+.steps .m{font-size:14px;opacity:.92;display:block;margin-top:2px}
+.steps .tag{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;background:rgba(0,0,0,.22);padding:2px 8px;border-radius:4px;white-space:nowrap}
+.sev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.35)}
+.sev .l{font-weight:600;white-space:nowrap}
+.sev .bar{height:26px;border-radius:3px;background:#fff;color:var(--acc);font-size:14px;font-weight:600;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.anim{animation:grow 1.1s ease-out both}
+@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.anim{animation:none}html{scroll-behavior:auto}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.feat{border-top:4px solid var(--ink);padding-top:18px}
+.meta{color:var(--mute);font-size:15px;margin:6px 0 14px}
+.feat h4,.card h4{margin:16px 0 6px;font-size:15px;color:var(--acc);font-weight:600}
+ol.flow{margin:0;padding-left:22px}
+ol.flow li{margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+ul li{margin-bottom:6px}
+.note{background:var(--soft);border-radius:4px;padding:12px 14px;margin-top:14px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px}
+.card h3{font-size:23px}
+.alt .card{background:var(--bg)}
+.small{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px 28px;margin-top:28px}
+.small div{border-top:1px solid var(--line);padding-top:10px}
+.small b{display:block}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.lv{white-space:nowrap;font-weight:600;font-size:13px;padding:2px 8px;border-radius:4px}
+.lv.h{background:var(--acc);color:#fff}
+.lv.w{background:var(--soft);color:var(--acc)}
+.lv.n{border:1px solid var(--line);color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin-bottom:18px}
+.rows{display:grid;gap:22px}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 28px;border-top:1px solid var(--line);padding-top:18px}
+.row .d{color:var(--mute);font-weight:500;white-space:nowrap}
+.row h3{font-size:23px;margin-bottom:6px}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{color:var(--bg)}
+footer a{color:var(--bg)}
+footer .grid3 div{border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:12px}
+footer small{opacity:.7;display:block;margin-top:32px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 18px 40px}.steps li::before{top:0;bottom:0;left:9px;right:auto;width:3px;height:auto}.steps li:last-child::before{display:none}.steps li::after{top:2px}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:0 16px}nav b{width:100%}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<b>Balaji Kumar Varma G</b>
+<a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+<div class="hero">
+<div>
+<h1>Balaji Kumar Varma G</h1>
+<p class="lead">Final-year CS student building security labs and AI applications.</p>
+</div>
+<div>
+<p class="status"><strong>Open to entry-level roles and internships</strong>Cybersecurity (SOC, incident response, VAPT) and AI development. B.E. Computer Science, graduating May 2027. Based in Bengaluru, Karnataka.</p>
+<div class="btns"><a class="btn p" href="#projects">View projects</a><a class="btn" href="Balaji_Kumar_Varma_G_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+</div>
+</div>
+
+<section class="chain" aria-label="Home SOC Lab attack timeline">
+<h3>I attacked my own lab, then investigated it</h3>
+<p class="sub">Home SOC Lab, Nov 2026: Kali attacker, Ubuntu target, Wazuh SIEM watching</p>
+<ol class="steps">
+<li><span class="t">Recon</span><span class="m">Nmap finds SSH and HTTPS open</span><span class="tag">T1595</span></li>
+<li><span class="t">Brute force</span><span class="m">Hydra cracks a weak test account over SSH</span><span class="tag">T1110</span></li>
+<li><span class="t">Login</span><span class="m">Attacker signs in with valid credentials</span><span class="tag">T1078</span></li>
+<li><span class="t">Detected</span><span class="m">Wazuh raises 28 alerts from the attacker IP</span><span class="tag">28 alerts</span></li>
+<li><span class="t">Contained</span><span class="m">Incident report written, IP blocked with ufw</span><span class="tag">Remediated</span></li>
+</ol>
+<div class="sev" title="Bar length shows Wazuh severity level out of 12">
+<span class="l">Level 5</span><div class="bar anim" style="width:42%">Failed logins</div>
+<span class="l">Level 10</span><div class="bar anim" style="width:83%;animation-delay:.15s">Brute force / PAM</div>
+<span class="l">Level 12</span><div class="bar anim" style="width:100%;animation-delay:.3s">Many failures, then a success: likely compromise</div>
+</div>
+</section>
+</div></header>
+
+<section class="band alt" id="about"><div class="wrap two">
+<div>
+<h2>About</h2>
+<p>I'm a final-year Computer Science student at BMS Institute of Technology and Management. I like understanding how attacks look from the defender's side, so I built a Wazuh SIEM lab, attacked it myself and investigated the alerts.</p>
+<p>I also built the backend and AI grading engine for EvalAI, a platform that helps teachers grade handwritten exam scripts. I build my projects with the help of AI tools, and I make sure I understand and can explain every design decision.</p>
+</div>
+<div>
+<h3>Education</h3>
+<p class="meta">BMS Institute of Technology and Management, Bengaluru</p>
+<p><strong>B.E. Computer Science and Engineering</strong><br>CGPA 7.59 · Aug 2023 to May 2027</p>
+<div class="chips"><span>Data Structures &amp; Algorithms</span><span>OOP</span><span>Computer Networks</span><span>Operating Systems</span><span>DBMS</span><span>Software Engineering</span><span>Machine Learning</span><span>Cyber Security</span><span>Cloud Computing</span><span>Compiler Design</span><span>Parallel Computing</span><span>Information and Network Security</span><span>Building Enterprise Applications</span></div>
+<p class="meta" style="margin-top:16px">Languages: English (fluent) · Hindi, Telugu, Kannada (intermediate)</p>
+</div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+<h2>Projects</h2>
+<div class="two">
+<article class="feat">
+<h3>Home SOC Lab: SIEM-based attack detection</h3>
+<p class="meta">Personal project · Nov 2026 · <a href="https://github.com/gbalaji036/Soc_Home_Lab">GitHub repo</a></p>
+<p>I wanted to see how real attacks look from a defender's seat, not only read about them. I built an isolated VirtualBox network with a Wazuh SIEM, an Ubuntu target running the Wazuh agent, and a Kali attacker.</p>
+<h4>What I did</h4>
+<ol class="flow">
+<li>Fixed missing detections by adding the Linux authentication log as a monitored source.</li>
+<li>Ran an Nmap scan, then an SSH brute-force with Hydra that cracked a weak test account.</li>
+<li>Triaged 28 Wazuh alerts by severity, from failed logins (level 5) to "multiple failures followed by a success" (level 12).</li>
+<li>Mapped the attack to MITRE ATT&amp;CK: T1595, T1110, T1078.</li>
+<li>Wrote an incident report with timeline, evidence, severity and remediation: lock the account, block the IP, key-based SSH, fail2ban.</li>
+<li>Blocked the attacker with ufw.</li>
+</ol>
+<div class="note"><strong>When the SIEM broke:</strong> the disk hit 100%. I traced 11 GB to Wazuh temp files with <code>du</code>, cleared them from a recovery-mode shell and released a read-only index lock. Lesson: monitor SIEM storage and log retention.</div>
+<p class="meta" style="margin-top:14px">Planned next: Suricata network IDS, a custom Wazuh rule, a vulnerability scan.</p>
+<div class="chips"><span>Wazuh 4.14</span><span>Ubuntu</span><span>Kali Linux</span><span>VirtualBox</span><span>Nmap</span><span>Hydra</span><span>ufw</span></div>
+</article>
+<article class="feat">
+<h3>EvalAI: AI-assisted answer sheet evaluation</h3>
+<p class="meta">Major project, team of 4 · 2026 · My part: backend APIs and the AI grading engine</p>
+<p>Grading handwritten exam scripts is slow and repetitive. EvalAI reads scanned answer sheets, scores them against the teacher's model answer, and leaves the teacher to review and finalise every mark.</p>
+<h4>How it works</h4>
+<ol class="flow">
+<li>A scan is uploaded; the Spring Boot backend saves it and queues a job on RabbitMQ.</li>
+<li>A FastAPI AI service picks it up through OCR and scoring queues, with retries and a dead-letter queue.</li>
+<li>Gemini Vision reads the handwriting, with Tesseract as the fallback (chosen after comparing Tesseract with Surya/TrOCR).</li>
+<li>Answers are mapped to questions by marker detection, plus semantic matching for out-of-order answers.</li>
+<li>Hybrid grading: embedding similarity and spaCy keyword coverage, blended with a Gemini rubric score using difficulty-based weights.</li>
+<li>Results under 75% confidence go to a teacher review queue; progress shows live over WebSocket.</li>
+</ol>
+<h4>Highlights</h4>
+<ul>
+<li>AI-vs-teacher dashboard to measure how close the AI is to human marks.</li>
+<li>Marks stay hidden from students until the teacher finalises them, enforced in the backend.</li>
+<li>JWT login with role-, semester-, section- and branch-based access.</li>
+<li>Fixed a bug where results summed every attempt instead of the latest, found by reading logs and database records.</li>
+</ul>
+<div class="chips"><span>Python</span><span>FastAPI</span><span>Spring Boot</span><span>RabbitMQ</span><span>PostgreSQL</span><span>Docker Compose</span><span>Sentence-Transformers</span><span>spaCy</span><span>Gemini API</span><span>Tesseract</span></div>
+</article>
+</div>
+
+<h3 style="margin-top:56px">More projects</h3>
+<div class="grid3" style="margin-top:18px">
+<div class="card"><h3>AdvDetector</h3><p class="meta">ML course project · Apr to Jun 2026</p><p>Three-class classifier (benign, malicious, adversarial PDFs) on 10,025 records and 37 features from the CIC-Evasive-PDFMal2022 dataset. Best model reached 84.7% accuracy; deployed as a Flask upload-and-classify app on Render.</p><div class="chips"><span>Scikit-learn</span><span>pandas</span><span>Flask</span></div></div>
+<div class="card"><h3>Edge Driver Monitoring</h3><p class="meta">2026</p><p>Offline pipeline that detects drowsiness, yawning, head-nod sleep, inattention and phone use from a camera feed, with a live overlay and CSV event log. Runs at 30+ FPS on a CPU-only laptop with alert latency under 50 ms. Vehicle-to-vehicle radio alerts are designed, not yet built.</p><div class="chips"><span>OpenCV</span><span>MediaPipe</span><span>YOLOv8n</span></div></div>
+<div class="card"><h3>CUDA tiled matrix multiply</h3><p class="meta">Parallel Computing coursework</p><p>Shared-memory tiled kernel (16×16 tiles) benchmarked against a naive kernel for sizes 256 to 2048 on a Tesla T4. All correctness checks passed; 1.27× to 1.58× faster, up to about 720 GFLOP/s.</p><div class="chips"><span>CUDA C</span><span>Colab</span></div></div>
+</div>
+<div class="small">
+<div><b>Healer, mental health web app</b>Team MERN project. Rebuilding it for production (in progress): real Express and MongoDB backend with JWT login, hard-coded admin credentials removed, Gemini key moved server-side behind a proxy.</div>
+<div><b>IoT retractable greenhouse</b>Team design-thinking project: a greenhouse that closes in extreme weather and harvests rainwater. Wrote the Phase-I report and presentation.</div>
+<div><b>ZeroVault</b>Zero-knowledge password manager for Information and Network Security; co-authored the report.</div>
+<div><b>BMS Mart POS</b>Supermarket point-of-sale system for Building Enterprise Applications; prepared the phased reports.</div>
+<div><b>Password strength checker</b>Automated CI/CD pipeline around a password checker.</div>
+</div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+<h2>Skills</h2>
+<div class="legend"><span><span class="lv h">Hands-on</span> used in a project, can explain it</span><span><span class="lv w">Working</span> used, still learning</span><span><span class="lv n">Learning</span> in progress</span></div>
+<div class="two">
+<div>
+<h3 style="margin-bottom:10px">Security and SOC</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Level</th><th>Where</th></tr></thead><tbody id="sec"></tbody></table></div>
+</div>
+<div>
+<h3 style="margin-bottom:10px">AI and machine learning</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Level</th><th>Where</th></tr></thead><tbody id="ai"></tbody></table></div>
+</div>
+</div>
+<div class="grid3" style="margin-top:32px">
+<div class="card"><h4>Networking and systems</h4><p>TCP/IP, DNS, DHCP, HTTP/HTTPS, ports (working) · Linux/Ubuntu (hands-on) · Windows (working) · VirtualBox (hands-on)</p></div>
+<div class="card"><h4>Backend and data</h4><p>FastAPI (hands-on) · Flask, Spring Boot, RabbitMQ, PostgreSQL, REST APIs, SQL (working)</p></div>
+<div class="card"><h4>Languages and tools</h4><p>Python (primary), SQL, C, CUDA C · Git, GitHub, Docker, Docker Compose, CI/CD, VS Code</p></div>
+</div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+<h2>Experience and certifications</h2>
+<div class="rows">
+<div class="row"><span class="d">Dec 2025</span><div><h3>Cybersecurity Virtual Intern, ShadowFox</h3><p class="meta">Remote</p><ul><li>Assessed a deliberately vulnerable test site (testphp.vulnweb.com) with Nmap, DIRB and Wireshark; enumerated exposed services and hidden directories.</li><li>Found login credentials sent in plain text by analysing captured HTTP POST traffic.</li><li>Wrote a structured report: finding, impact and remediation (enforce HTTPS).</li></ul></div></div>
+<div class="row"><span class="d">2024 to now</span><div><h3>Treasurer, Rotaract Club of Bengaluru Sahakarnagar</h3><p class="meta">Rotary District 3192</p><ul><li>Own budgets, disbursements and financial records for community projects with multiple stakeholders.</li><li>Negotiate with vendors and coordinate teams to deliver events on time.</li></ul></div></div>
+<div class="row"><span class="d">Certifications</span><div><ul><li><strong>Certified Ethical Hacker (CEH v13)</strong>, EC-Council: in progress</li><li><strong>Google Cloud Skill Badges</strong>: Build a Secure Google Cloud Network, Cloud Computing Foundations, Infrastructure Modernization (2026)</li><li><strong>Introduction to Cybersecurity</strong>, Cisco Networking Academy (2025)</li></ul></div></div>
+</div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<h2>Let's talk</h2>
+<p style="max-width:52ch">I'm looking for entry-level SOC, incident response, VAPT or AI developer roles and internships starting 2027. Email is the quickest way to reach me.</p>
+<div class="grid3" style="margin-top:24px">
+<div><b>Email</b><br><a href="mailto:balajikumarvarma768@gmail.com">balajikumarvarma768@gmail.com</a></div>
+<div><b>LinkedIn</b><br><a href="https://www.linkedin.com/in/balaji-kumar-varma-g">linkedin.com/in/balaji-kumar-varma-g</a></div>
+<div><b>GitHub</b><br><a href="https://github.com/gbalaji036">github.com/gbalaji036</a></div>
+</div>
+<p style="margin-top:24px"><a class="btn" style="border-color:var(--bg)" href="Balaji_Kumar_Varma_G_Resume.pdf" target="_blank" rel="noopener">Download my resume (PDF)</a></p>
+<small>© 2026 Balaji Kumar Varma G · Bengaluru</small>
+</div></footer>
+
+<script>
+{
+const H='h',W='w',N='n',name={h:'Hands-on',w:'Working',n:'Learning'};
+const sec=[['Wazuh SIEM',H,'SOC Lab'],['Log analysis and alert triage',H,'SOC Lab'],['Brute-force detection',H,'SOC Lab'],['MITRE ATT&CK mapping',H,'SOC Lab'],['Incident reporting',H,'SOC Lab, ShadowFox'],['Nmap',H,'SOC Lab, ShadowFox'],['Hydra',H,'SOC Lab'],['DIRB',H,'ShadowFox'],['Wireshark',H,'ShadowFox'],['Kali Linux',H,'SOC Lab, ShadowFox'],['ufw firewall',H,'SOC Lab'],['JWT auth, role-based access',W,'EvalAI'],['Ethical hacking (CEH v13)',N,'Certification'],['SOC 2 / ISO 27001 basics',N,'Self-study']];
+const ai=[['Gemini API, prompt engineering',H,'EvalAI'],['Sentence-Transformers',H,'EvalAI'],['spaCy',W,'EvalAI'],['Scikit-learn, NumPy, SciPy, pandas',W,'AdvDetector'],['OpenCV, MediaPipe, YOLOv8',W,'Driver Monitoring'],['Tesseract OCR',W,'EvalAI']];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const rows=a=>a.map(([s,l,w])=>`<tr><td data-l="Skill">${esc(s)}</td><td data-l="Level"><span class="lv ${l}">${name[l]}</span></td><td data-l="Where">${esc(w)}</td></tr>`).join('');
+document.getElementById('sec').innerHTML=rows(sec);
+document.getElementById('ai').innerHTML=rows(ai);
+}
+</script>
+</body>
+</html>
